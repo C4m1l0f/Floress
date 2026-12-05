@@ -134,7 +134,7 @@
 <canvas id="c" role="img" aria-label="Ramo de flores en 3D hecho con la palabra Lin"></canvas>
 
 <div class="ui-bottom">
-  <div class="quote" id="quoteText">"Estas flores no se te van a dañar."</div>
+  <div class="quote" id="quoteText">Estas flores no se te van a dañar.</div>
   <div class="hint">Haz was was y Chun chun para que haga Fiuuu</div>
 </div>
 
@@ -156,10 +156,10 @@ if (recipient) {
 
 // Frases personalizadas que rotan abajo
 const QUOTES = [
-  Estas flores no se te van a dañar.,
-  Aquí no puedes revisar la base, aquí sí no hay nada,
-  Aquí no son venenosas, disfrútalas,
-  Incluso en código, sigues siendo mi vista favorita
+  "Estas flores no se te van a dañar.",
+  "Aquí no puedes revisar la base, aquí sí no hay nada",
+  "Aquí no son venenosas, disfrútalas",
+  "Incluso en código, sigues siendo mi vista favorita"
 ];
 
 let qIdx = 0;
@@ -168,7 +168,7 @@ setInterval(() => {
   quoteEl.style.opacity = 0;
   setTimeout(() => {
     qIdx = (qIdx + 1) % QUOTES.length;
-    quoteEl.textContent = `"${QUOTES[qIdx]}"`;
+    quoteEl.textContent = QUOTES[qIdx];
     quoteEl.style.opacity = 1;
   }, 800);
 }, 5500);
