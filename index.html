@@ -3,7 +3,18 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
-<title>Un ramito para ti 🌻🌹</title>
+<title>Ramito super mega hyper wau 🌻</title>
+
+<!-- Metadatos para vista previa al compartir en WhatsApp / redes -->
+<meta name="description" content="Un detalle interactivo hecho especialmente para ti 🌻💐">
+<meta property="og:title" content="Ramito super mega hyper wau 🌻">
+<meta property="og:description" content="Toca para abrir tu ramo interactivo ✨">
+<meta property="og:type" content="website">
+<meta name="theme-color" content="#080707">
+
+<!-- Favicon SVG integrado -->
+<link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><text y='.9em' font-size='90'>🌻</text></svg>">
+
 <style>
   :root {
     color-scheme: dark;
@@ -12,6 +23,7 @@
   * { box-sizing: border-box; user-select: none; -webkit-user-select: none; }
   html, body {
     margin: 0;
+    width: 100%;
     height: 100%;
     background: var(--bg);
     overflow: hidden;
@@ -19,14 +31,13 @@
   }
   canvas {
     display: block;
-    width: 100%;
-    height: 100%;
+    width: 100vw;
+    height: 100vh;
     touch-action: none;
     cursor: grab;
   }
   canvas:active { cursor: grabbing; }
 
-  /* UI Superpuesta */
   .ui-top {
     position: fixed;
     top: max(16px, env(safe-area-inset-top));
@@ -42,44 +53,46 @@
   }
 
   .title-badge {
-    color: rgba(255, 230, 190, 0.75);
+    color: rgba(255, 230, 190, 0.85);
     font-size: 13px;
     letter-spacing: 3px;
     text-transform: uppercase;
-    text-shadow: 0 0 10px rgba(255, 180, 60, 0.3);
+    text-shadow: 0 0 10px rgba(255, 180, 60, 0.35);
+    text-align: center;
   }
 
   .selector {
     display: flex;
     flex-wrap: wrap;
     justify-content: center;
-    gap: 8px;
+    gap: 10px;
     pointer-events: auto;
   }
 
   .btn {
-    background: rgba(255, 255, 255, 0.05);
-    border: 1px solid rgba(255, 255, 255, 0.14);
-    color: rgba(255, 255, 255, 0.75);
-    padding: 6px 13px;
+    background: rgba(255, 255, 255, 0.06);
+    border: 1px solid rgba(255, 255, 255, 0.16);
+    color: rgba(255, 255, 255, 0.78);
+    padding: 7px 15px;
     border-radius: 20px;
     font-family: inherit;
     font-size: 12px;
     cursor: pointer;
     backdrop-filter: blur(6px);
+    -webkit-backdrop-filter: blur(6px);
     transition: all 0.25s ease;
   }
 
   .btn:hover {
-    background: rgba(255, 255, 255, 0.12);
+    background: rgba(255, 255, 255, 0.14);
     color: #fff;
   }
 
   .btn.active {
-    background: rgba(255, 195, 70, 0.18);
-    border-color: rgba(255, 200, 80, 0.65);
+    background: rgba(255, 195, 70, 0.2);
+    border-color: rgba(255, 200, 80, 0.7);
     color: #ffd97d;
-    box-shadow: 0 0 15px rgba(255, 180, 50, 0.2);
+    box-shadow: 0 0 15px rgba(255, 180, 50, 0.25);
   }
 
   .ui-bottom {
@@ -93,10 +106,10 @@
   }
 
   .quote {
-    color: rgba(255, 235, 215, 0.85);
+    color: rgba(255, 235, 215, 0.9);
     font-size: clamp(13px, 2.2vw, 16px);
     letter-spacing: 0.8px;
-    text-shadow: 0 2px 12px rgba(0, 0, 0, 0.9);
+    text-shadow: 0 2px 12px rgba(0, 0, 0, 0.95);
     transition: opacity 0.8s ease;
     min-height: 24px;
   }
@@ -104,27 +117,25 @@
   .hint {
     margin-top: 6px;
     font-size: 11px;
-    color: rgba(255, 255, 255, 0.32);
+    color: rgba(255, 255, 255, 0.38);
   }
 </style>
 </head>
 <body>
 
 <div class="ui-top">
-  <div class="title-badge" id="topLabel">PARA TI 🌻</div>
+  <div class="title-badge" id="topLabel">PARA TU 🌻</div>
   <div class="selector">
-    <button class="btn active" data-type="buchon">🌻 Buchón Girasoles</button>
-    <button class="btn" data-type="classic">🌿 Clásico</button>
-    <button class="btn" data-type="roses">🌹 Rosas</button>
-    <button class="btn" data-type="mix">💐 Mix Flores</button>
+    <button class="btn active" data-type="buchon">🌻 Este pa tu</button>
+    <button class="btn" data-type="mix">💐 Este tambien pa tu</button>
   </div>
 </div>
 
-<canvas id="c" role="img" aria-label="Ramo de flores en 3D hecho con caracteres ASCII"></canvas>
+<canvas id="c" role="img" aria-label="Ramo de flores en 3D hecho con la palabra Lin"></canvas>
 
 <div class="ui-bottom">
-  <div class="quote" id="quoteText">"Si el amor floreciera en palabras, mi jardín llevaría tu nombre."</div>
-  <div class="hint">Arrastra para girar · Rueda/pellizca para acercar</div>
+  <div class="quote" id="quoteText">"Estas flores no se te van a dañar."</div>
+  <div class="hint">Haz was was y Chun chun para que haga Fiuuu</div>
 </div>
 
 <script>
@@ -134,12 +145,21 @@ const R = Math.random;
 const TAU = Math.PI * 2;
 const reduce = matchMedia('(prefers-reduced-motion: reduce)').matches;
 
-// Frases que rotan abajo (puedes personalizarlas a tu gusto)
+// Personalización opcional vía URL: ?para=Nombre&ramo=mix
+const params = new URLSearchParams(location.search);
+const recipient = params.get('para');
+if (recipient) {
+  const cleanName = recipient.slice(0, 28);
+  document.getElementById('topLabel').textContent = `PARA ${cleanName.toUpperCase()} 🌻`;
+  document.title = `Ramito super mega hyper wau para ${cleanName} 🌻`;
+}
+
+// Frases personalizadas que rotan abajo
 const QUOTES = [
-  "Si el amor floreciera en palabras, mi jardín llevaría tu nombre.",
-  "Cada pétalo de este ramo lleva un pensamiento bonito para ti.",
-  "Incluso en código, sigues siendo mi vista favorita.",
-  "Para que nunca te falten flores, ni motivos para sonreír."
+  "Estas flores no se te van a dañar.",
+  "Aquí no puedes revisar la base, aquí sí no hay nada",
+  "Aquí no son venenosas, disfrútalas",
+  "Incluso en código, sigues siendo mi vista favorita"
 ];
 
 let qIdx = 0;
@@ -153,37 +173,59 @@ setInterval(() => {
   }, 800);
 }, 5500);
 
-// Paleta de colores expandida
+// Paleta de colores (20 tonos x 3 niveles de luz = 60 colores)
 const BASE = [
   [255, 214, 64],  // 0: amarillo girasol
   [255, 150, 25],  // 1: naranja girasol
-  [255, 236, 140], // 2: dorado claro
+  [255, 236, 140], // 2: dorado claro / polen
   [95, 45, 18],    // 3: centro oscuro
   [185, 100, 35],  // 4: centro claro
   [105, 185, 75],  // 5: hoja clara
   [55, 125, 52],   // 6: hoja oscura
   [130, 195, 85],  // 7: tallo
   [255, 215, 180], // 8: lazo crema
-  [235, 35, 65],   // 9: rosa rojo intenso
-  [165, 18, 42],   // 10: rosa rojo sombra
-  [255, 115, 145], // 11: rosa pastel / brillo
+  [235, 35, 65],   // 9: tono auxiliar
+  [165, 18, 42],   // 10: tono auxiliar
+  [255, 115, 145], // 11: tono auxiliar
   [175, 115, 245], // 12: lavanda / violeta
   [115, 65, 190],  // 13: morado profundo
-  [58, 56, 62],    // 14: papel coreano gris humo
-  [24, 23, 26],    // 15: borde negro papel coreano
-  [215, 175, 85]   // 16: sello dorado
+  [68, 66, 74],    // 14: papel coreano gris humo
+  [32, 30, 36],    // 15: borde oscuro papel coreano
+  [215, 175, 85],  // 16: sello dorado
+  [255, 105, 175], // 17: lirio rosa fucsia intenso
+  [255, 190, 220], // 18: lirio rosa pastel punta/borde
+  [175, 30, 85]    // 19: garganta moteada lirio
 ];
 
-const COL = BASE.flatMap(b => [0.55, 0.8, 1.05].map(s =>
+const COL = BASE.flatMap(b => [0.58, 0.82, 1.06].map(s =>
   `rgb(${b.map(v => Math.min(255, (v * s) | 0))})`
 ));
 
-const GL = '#%@&8@0Oo/|*v|!l1~=+.:';
-const G = { p: [0, 4], d: [5, 8], l: [9, 12], s: [13, 16], b: [17, 18], w: [19, 20] };
+// Caracteres con predominio de "Lin" + símbolos de apoyo para mantener forma y volumen
+const GL = 'Lin@#Lin/|il.:Lin';
+let linStep = 0;
+
+function pickGlyph(kind) {
+  const c = (linStep++) % 3; // 0='L', 1='i', 2='n'
+  if (kind === 'p' || kind === 'l') {
+    // Pétalos y hojas: 100% "Lin" en secuencia
+    return c;
+  }
+  if (kind === 'd' || kind === 'b') {
+    // Centros y bordes: mezcla "Lin" con @ y # para dar contraste 3D
+    return R() < 0.65 ? 5 + c : (R() < 0.5 ? 3 : 4);
+  }
+  if (kind === 's') {
+    // Tallos delgados: mezcla 'i', 'l', '/', '|'
+    return 8 + ((R() * 4) | 0);
+  }
+  // Papel coreano translúcido: mezcla "Lin" con puntos sutiles
+  return R() < 0.68 ? 14 + c : (R() < 0.5 ? 12 : 13);
+}
 
 let P = [];
 const add = (x, y, z, c, k) => {
-  P.push(x, y, z, c, (G[k][0] + R() * (G[k][1] - G[k][0] + 1)) | 0);
+  P.push(x, y, z, c, pickGlyph(k));
 };
 
 const cross = (a, b) => [
@@ -198,20 +240,18 @@ const norm = a => {
 
 // --- GENERADORES DE FLORES ---
 
-// Girasol detallado
+// 1. Girasol 3D
 function addSunflower(H, n, scale = 1) {
   const up = Math.abs(n[1]) > 0.9 ? [1, 0, 0] : [0, 1, 0];
   const u = norm(cross(up, n));
   const v = cross(n, u);
   const at = (a, b, c) => [0, 1, 2].map(i => H[i] + (u[i] * a + v[i] * b + n[i] * c) * scale);
 
-  // Centro con espiral de Fibonacci
   for (let k = 0; k < 160; k++) {
     const r = 0.145 * Math.sqrt(k / 160);
     const t = k * 2.39996;
     add(...at(r * Math.cos(t), r * Math.sin(t), 0.04 * (1 - (r / 0.145) ** 2)), k % 4 ? 3 : 4, 'd');
   }
-  // Dos capas de pétalos
   for (let ring = 0; ring < 2; ring++) {
     const M = ring ? 16 : 20;
     const L = ring ? 0.19 : 0.25;
@@ -228,40 +268,64 @@ function addSunflower(H, n, scale = 1) {
   }
 }
 
-// Rosa en espiral 3D
-function addRose(H, n, scale = 1, palette = [9, 10, 11]) {
+// 2. Lirio Rosado 3D (6 tépalos curvados, garganta moteada y estambres dorados)
+function addLily(H, n, scale = 1) {
   const up = Math.abs(n[1]) > 0.9 ? [1, 0, 0] : [0, 1, 0];
   const u = norm(cross(up, n));
   const v = cross(n, u);
   const at = (a, b, c) => [0, 1, 2].map(i => H[i] + (u[i] * a + v[i] * b + n[i] * c) * scale);
 
-  for (let k = 0; k < 340; k++) {
-    const t = k / 340;
-    const ang = t * TAU * 4.8;
-    const rad = 0.03 + 0.24 * Math.pow(t, 0.78);
-    const cup = Math.sin(t * Math.PI) * 0.14 - t * 0.06;
-    const ruffle = Math.sin(ang * 3) * 0.018 * t;
-    const cCol = t < 0.3 ? palette[1] : (t > 0.78 && R() < 0.45 ? palette[2] : palette[0]);
-    add(...at((rad + ruffle) * Math.cos(ang), (rad + ruffle) * Math.sin(ang), cup), cCol, 'p');
+  for (let p = 0; p < 6; p++) {
+    const isInner = p % 2 === 1;
+    const baseAng = (p / 6) * TAU;
+    const L = isInner ? 0.35 : 0.38;
+    const maxW = isInner ? 0.095 : 0.082;
+
+    for (let j = 0; j < 68; j++) {
+      const t = R();
+      const side = R() * 2 - 1;
+      const widthEnv = Math.sin(Math.PI * Math.pow(t, 0.72));
+      const w = maxW * widthEnv * side;
+      const rho = 0.02 + L * t;
+      const lift = Math.sin(t * Math.PI * 0.78) * 0.16 - Math.pow(t, 2.4) * 0.13 + (isInner ? 0.015 : 0);
+
+      let col = 17;
+      if (t < 0.28 && Math.abs(side) < 0.55 && R() < 0.48) col = 19;
+      else if (t > 0.74 || Math.abs(side) > 0.76) col = 18;
+
+      const x = Math.cos(baseAng) * rho - Math.sin(baseAng) * w;
+      const y = Math.sin(baseAng) * rho + Math.cos(baseAng) * w;
+      add(...at(x, y, lift), col, 'p');
+    }
+  }
+
+  for (let s = 0; s < 6; s++) {
+    const sa = (s / 6) * TAU + 0.25;
+    for (let k = 0; k < 12; k++) {
+      const t = k / 11;
+      const r = 0.02 + 0.085 * t;
+      const z = 0.02 + 0.17 * t;
+      add(...at(Math.cos(sa) * r, Math.sin(sa) * r, z), t > 0.82 ? 2 : 7, t > 0.82 ? 'd' : 's');
+    }
   }
 }
 
-// Flor silvestre / lavanda
+// 3. Flor lavanda / violeta
 function addBlossom(H, n, scale = 0.85) {
   const up = Math.abs(n[1]) > 0.9 ? [1, 0, 0] : [0, 1, 0];
   const u = norm(cross(up, n));
   const v = cross(n, u);
   const at = (a, b, c) => [0, 1, 2].map(i => H[i] + (u[i] * a + v[i] * b + n[i] * c) * scale);
 
-  for (let k = 0; k < 50; k++) {
-    const r = 0.06 * Math.sqrt(k / 50);
+  for (let k = 0; k < 48; k++) {
+    const r = 0.06 * Math.sqrt(k / 48);
     const t = k * 2.4;
     add(...at(r * Math.cos(t), r * Math.sin(t), 0.02), 2, 'd');
   }
   const petals = 6;
   for (let m = 0; m < petals; m++) {
     const f = (m / petals) * TAU;
-    for (let j = 0; j < 35; j++) {
+    for (let j = 0; j < 34; j++) {
       const t = R();
       const w = 0.08 * Math.sin(Math.PI * t) * (R() * 2 - 1);
       const rho = 0.05 + 0.22 * t;
@@ -270,22 +334,21 @@ function addBlossom(H, n, scale = 0.85) {
   }
 }
 
-// Envoltura estilo papel coreano con bordes negros (como la foto)
+// Envoltura estilo papel coreano con bordes oscuros
 function addKoreanWrap() {
   const layers = [
-    { sheets: 10, rTop: 1.48, yTop: 0.42, rBot: 0.24, yBot: -1.45, tilt: 0.12 },
-    { sheets: 8,  rTop: 1.28, yTop: 0.25, rBot: 0.21, yBot: -1.35, tilt: -0.18 }
+    { sheets: 10, rTop: 1.48, yTop: 0.42, rBot: 0.24, yBot: -1.45 },
+    { sheets: 8,  rTop: 1.28, yTop: 0.25, rBot: 0.21, yBot: -1.35 }
   ];
 
   layers.forEach((ly, li) => {
     for (let s = 0; s < ly.sheets; s++) {
       const baseA = (s / ly.sheets) * TAU + li * 0.32;
       const spread = 0.44;
-      // Relleno translúcido del pliego
-      for (let i = 0; i < 150; i++) {
-        const u = R(); // altura 0..1
-        const v = R() * 2 - 1; // ancho -1..1
-        const peak = 1 - Math.abs(v) * 0.26; // punta en diamante arriba
+      for (let i = 0; i < 155; i++) {
+        const u = R();
+        const v = R() * 2 - 1;
+        const peak = 1 - Math.abs(v) * 0.26;
         const h = u * peak;
         const ang = baseA + v * spread * (0.35 + 0.65 * h);
         const rad = ly.rBot + (ly.rTop - ly.rBot) * h + Math.sin(v * Math.PI) * 0.06;
@@ -297,7 +360,7 @@ function addKoreanWrap() {
     }
   });
 
-  // Cono inferior hacia el tallo
+  // Cono inferior
   for (let i = 0; i < 260; i++) {
     const t = R();
     const a = R() * TAU;
@@ -306,7 +369,7 @@ function addKoreanWrap() {
     add(Math.cos(a) * rad, y, Math.sin(a) * rad, i % 5 === 0 ? 15 : 14, 'w');
   }
 
-  // Sello redondo frontal (detalle de la foto)
+  // Sello redondo frontal
   for (let k = 0; k < 45; k++) {
     const r = 0.09 * Math.sqrt(k / 45);
     const a = k * 2.4;
@@ -335,7 +398,6 @@ function addRibbonAndLeaves(withLeaves = true) {
       }
     }
   }
-  // Lazo
   for (let i = 0; i < 96; i++) {
     const a = (i / 96) * TAU;
     add(Math.cos(a) * 0.26, -1.42 + (i % 2) * 0.05, Math.sin(a) * 0.26, 8, 'b');
@@ -359,15 +421,15 @@ function addStem(H, n) {
   }
 }
 
-// --- CONSTRUCCIÓN DE CADA RAMO ---
+// --- CONSTRUCCIÓN DE RAMOS ---
 let D = new Float32Array(0);
 
 function buildBouquet(type) {
   P = [];
+  linStep = 0;
   const C = [0, -0.82, 0];
 
   if (type === 'buchon') {
-    // Ramo tipo la foto: 19 girasoles compactos en domo + papel coreano negro
     const RR = 1.18;
     const rings = [
       { phi: 0.06, count: 1, offset: 0 },
@@ -385,65 +447,27 @@ function buildBouquet(type) {
     });
     addKoreanWrap();
     addRibbonAndLeaves(false);
-  }
-
-  else if (type === 'classic') {
-    // Tu ramo original de 6 girasoles
-    const RR = 1.3;
-    const heads = [[0.15, 0]];
-    for (let i = 0; i < 5; i++) heads.push([0.85, (i * TAU) / 5 + 0.3]);
-    heads.forEach(([a, b]) => {
-      const n = [Math.sin(a) * Math.cos(b), Math.cos(a), Math.sin(a) * Math.sin(b)];
-      const H = n.map((v, i) => C[i] + v * RR);
-      addSunflower(H, n, 1);
-      addStem(H, n);
-    });
-    addRibbonAndLeaves(true);
-  }
-
-  else if (type === 'roses') {
-    // Ramo de 14 rosas rojas y rosadas con papel coreano
-    const RR = 1.2;
-    const rings = [
-      { phi: 0.05, count: 1, offset: 0 },
-      { phi: 0.45, count: 5, offset: 0.1 },
-      { phi: 0.82, count: 9, offset: 0.4 }
-    ];
-    rings.forEach(rg => {
-      for (let i = 0; i < rg.count; i++) {
-        const theta = (i / rg.count) * TAU + rg.offset;
-        const n = [Math.sin(rg.phi) * Math.cos(theta), Math.cos(rg.phi), Math.sin(rg.phi) * Math.sin(theta)];
-        const H = n.map((v, idx) => C[idx] + v * RR);
-        const pal = i % 3 === 0 ? [11, 9, 8] : [9, 10, 11];
-        addRose(H, n, 0.95, pal);
-        addStem(H, n);
-      }
-    });
-    addKoreanWrap();
-    addRibbonAndLeaves(true);
-  }
-
-  else if (type === 'mix') {
-    // Ramo mixto: girasoles + rosas + flores violetas
+  } else {
+    // Mix con girasoles, lirios rosados y flores lavanda
     const RR = 1.24;
     const items = [
-      { phi: 0.08, theta: 0, kind: 'sun' },
-      { phi: 0.48, theta: 0.2, kind: 'rose' },
-      { phi: 0.48, theta: 1.45, kind: 'sun' },
-      { phi: 0.48, theta: 2.7, kind: 'blossom' },
-      { phi: 0.48, theta: 3.95, kind: 'rose' },
-      { phi: 0.48, theta: 5.2, kind: 'blossom' },
+      { phi: 0.07, theta: 0, kind: 'lily' },
+      { phi: 0.46, theta: 0.2, kind: 'sun' },
+      { phi: 0.46, theta: 1.45, kind: 'lily' },
+      { phi: 0.46, theta: 2.7, kind: 'blossom' },
+      { phi: 0.46, theta: 3.95, kind: 'lily' },
+      { phi: 0.46, theta: 5.2, kind: 'sun' }
     ];
+    const outerKinds = ['lily', 'sun', 'blossom', 'lily', 'sun', 'blossom', 'lily', 'sun', 'blossom', 'lily'];
     for (let i = 0; i < 10; i++) {
-      const kinds = ['sun', 'blossom', 'rose', 'blossom', 'sun'];
-      items.push({ phi: 0.84, theta: (i / 10) * TAU + 0.15, kind: kinds[i % kinds.length] });
+      items.push({ phi: 0.84, theta: (i / 10) * TAU + 0.15, kind: outerKinds[i] });
     }
     items.forEach(it => {
       const n = [Math.sin(it.phi) * Math.cos(it.theta), Math.cos(it.phi), Math.sin(it.phi) * Math.sin(it.theta)];
       const H = n.map((v, idx) => C[idx] + v * RR);
-      if (it.kind === 'sun') addSunflower(H, n, 0.86);
-      else if (it.kind === 'rose') addRose(H, n, 0.9, [9, 10, 11]);
-      else addBlossom(H, n, 0.95);
+      if (it.kind === 'sun') addSunflower(H, n, 0.85);
+      else if (it.kind === 'lily') addLily(H, n, 0.96);
+      else addBlossom(H, n, 0.92);
       addStem(H, n);
     });
     addKoreanWrap();
@@ -453,30 +477,36 @@ function buildBouquet(type) {
   D = new Float32Array(P);
 }
 
-// Botones de cambio de ramo
-document.querySelectorAll('.btn').forEach(btn => {
-  btn.addEventListener('click', () => {
-    document.querySelectorAll('.btn').forEach(b => b.classList.remove('active'));
-    btn.classList.add('active');
-    buildBouquet(btn.dataset.type);
-  });
+const buttons = document.querySelectorAll('.btn');
+function selectBouquet(type) {
+  const target = [...buttons].find(b => b.dataset.type === type) || buttons[0];
+  buttons.forEach(b => b.classList.remove('active'));
+  target.classList.add('active');
+  buildBouquet(target.dataset.type);
+}
+
+buttons.forEach(btn => {
+  btn.addEventListener('click', () => selectBouquet(btn.dataset.type));
 });
 
-// --- MOTOR DE RENDERIZADO ASCII 3D ---
-let W, H, dpr, cols, rows, sc, depth, cell, dots = [];
+// --- MOTOR DE RENDERIZADO 3D ---
+let W = 0, H = 0, dpr = 1, cols = 0, rows = 0, sc = 1;
+let depth = new Float32Array(0), cell = new Int16Array(0), dots = [];
 let ang = 0, tilt = 0.42, zoom = 1, last = 0;
 const cw = 6, ch = 10;
 const bk = COL.map(() => []);
 
 function size() {
   dpr = Math.min(devicePixelRatio || 1, 2);
-  W = cv.clientWidth;
-  H = cv.clientHeight;
+  W = cv.clientWidth || innerWidth;
+  H = cv.clientHeight || innerHeight;
+  if (W <= 0 || H <= 0) return;
+
   cv.width = W * dpr;
   cv.height = H * dpr;
   ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
-  cols = (W / cw) | 0;
-  rows = (H / ch) | 0;
+  cols = Math.max(1, (W / cw) | 0);
+  rows = Math.max(1, (H / ch) | 0);
   depth = new Float32Array(cols * rows);
   cell = new Int16Array(cols * rows);
   sc = Math.min(W / 3.1, H / 3.0) * 0.95;
@@ -491,14 +521,61 @@ function size() {
     s: 0.6 + R() * 1.6,
     p: R() * TAU,
     a: 0.4 + R() * 0.6,
-    c: ['255,214,64', '255,255,255', '255,150,60', '255,120,150'][R() * 4 | 0]
+    c: ['255,214,64', '255,255,255', '255,150,60', '255,135,190'][R() * 4 | 0]
   }));
 }
 
+// Control táctil y mouse
+const ptrs = new Map();
+let prevPinchDist = 0;
+
+cv.addEventListener('pointerdown', e => {
+  ptrs.set(e.pointerId, { x: e.clientX, y: e.clientY });
+  cv.setPointerCapture(e.pointerId);
+  if (ptrs.size === 2) {
+    const [p1, p2] = [...ptrs.values()];
+    prevPinchDist = Math.hypot(p2.x - p1.x, p2.y - p1.y);
+  }
+});
+
+cv.addEventListener('pointermove', e => {
+  if (!ptrs.has(e.pointerId)) return;
+  const prev = ptrs.get(e.pointerId);
+  ptrs.set(e.pointerId, { x: e.clientX, y: e.clientY });
+
+  if (ptrs.size === 1) {
+    ang += (e.clientX - prev.x) * 0.012;
+    tilt = Math.max(-0.2, Math.min(1.15, tilt + (e.clientY - prev.y) * 0.008));
+  } else if (ptrs.size === 2) {
+    const [p1, p2] = [...ptrs.values()];
+    const dist = Math.hypot(p2.x - p1.x, p2.y - p1.y);
+    if (prevPinchDist > 0) {
+      zoom = Math.max(0.65, Math.min(2.1, zoom * (dist / prevPinchDist)));
+    }
+    prevPinchDist = dist;
+  }
+});
+
+['pointerup', 'pointercancel'].forEach(ev => {
+  cv.addEventListener(ev, e => {
+    ptrs.delete(e.pointerId);
+    if (ptrs.size < 2) prevPinchDist = 0;
+  });
+});
+
+cv.addEventListener('wheel', e => {
+  e.preventDefault();
+  zoom = Math.max(0.65, Math.min(2.1, zoom - e.deltaY * 0.001));
+}, { passive: false });
+
 function frame(t) {
+  const curW = cv.clientWidth || innerWidth;
+  const curH = cv.clientHeight || innerHeight;
+  if (curW !== W || curH !== H) size();
+
   const dt = Math.min(0.05, (t - last) / 1000 || 0);
   last = t;
-  if (drag === null) ang += dt * (reduce ? 0.15 : 0.5);
+  if (ptrs.size === 0) ang += dt * (reduce ? 0.15 : 0.5);
 
   ctx.fillStyle = '#080707';
   ctx.fillRect(0, 0, W, H);
@@ -533,22 +610,25 @@ function frame(t) {
     }
   }
 
-  bk.forEach(a => (a.length = 0));
+  for (let i = 0; i < bk.length; i++) bk[i].length = 0;
   for (let k = 0; k < cell.length; k++) {
     const v = cell[k];
-    if (v >= 0) bk[v >> 5].push(k, v & 31);
+    if (v >= 0) {
+      const ci = v >> 5;
+      if (ci >= 0 && ci < bk.length) bk[ci].push(k, v & 31);
+    }
   }
 
-  bk.forEach((a, ci) => {
-    if (!a.length) return;
+  for (let ci = 0; ci < bk.length; ci++) {
+    const a = bk[ci];
+    if (!a.length) continue;
     ctx.fillStyle = COL[ci];
     for (let j = 0; j < a.length; j += 2) {
       const k = a[j];
       ctx.fillText(GL[a[j + 1]], ((k % cols) + 0.5) * cw, (((k / cols) | 0) + 0.5) * ch);
     }
-  });
+  }
 
-  // Partículas brillantes cayendo
   for (const d of dots) {
     d.y += d.v * dt * (reduce ? 0.2 : 1);
     d.x += Math.sin((t / 1000) * 0.8 + d.p) * 8 * dt;
@@ -565,28 +645,8 @@ function frame(t) {
   requestAnimationFrame(frame);
 }
 
-// Interacción: arrastrar en 2 ejes y zoom
-let drag = null;
-cv.addEventListener('pointerdown', e => {
-  drag = { x: e.clientX, y: e.clientY };
-  cv.setPointerCapture(e.pointerId);
-});
-cv.addEventListener('pointermove', e => {
-  if (drag !== null) {
-    ang += (e.clientX - drag.x) * 0.012;
-    tilt = Math.max(-0.2, Math.min(1.15, tilt + (e.clientY - drag.y) * 0.008));
-    drag = { x: e.clientX, y: e.clientY };
-  }
-});
-['pointerup', 'pointercancel'].forEach(n => cv.addEventListener(n, () => (drag = null)));
-
-cv.addEventListener('wheel', e => {
-  e.preventDefault();
-  zoom = Math.max(0.65, Math.min(1.9, zoom - e.deltaY * 0.001));
-}, { passive: false });
-
 addEventListener('resize', size);
-buildBouquet('buchon');
+selectBouquet(params.get('ramo') || 'buchon');
 size();
 requestAnimationFrame(frame);
 </script>
